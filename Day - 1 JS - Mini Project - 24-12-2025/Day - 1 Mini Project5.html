@@ -1,0 +1,76 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Project 5 - Student Grade Calculator</title>
+</head>
+<body>
+
+<h2>Student Grade Calculator</h2>
+
+<script>
+/* ----------------------------------------
+   1. Input: Student Name & Marks
+---------------------------------------- */
+
+let studentName = "Bhuvaneswari";
+
+let marks = {
+    Math: 100,
+    Science: 85,
+    English: 95,
+    Computer: 100
+};
+
+/* ----------------------------------------
+   2. Calculate Total & Average
+---------------------------------------- */
+
+let total = 0;
+let subjectCount = 0;
+
+for (let subject in marks) {
+    total += marks[subject];
+    subjectCount++;
+}
+
+let average = total / subjectCount;
+
+/* ----------------------------------------
+   3. Grade Calculation
+---------------------------------------- */
+
+let grade;
+
+if (average >= 90) {
+    grade = "A";
+} else if (average >= 80) {
+    grade = "B";
+} else if (average >= 70) {
+    grade = "C";
+} else if (average >= 60) {
+    grade = "D";
+} else {
+    grade = "F";
+}
+
+/* ----------------------------------------
+   4. Display Grade Report (document.write)
+---------------------------------------- */
+
+document.write("<h3>Student Grade Report</h3>");
+document.write("<strong>Student Name:</strong> " + studentName + "<br><br>");
+
+document.write("<strong>Marks:</strong><br>");
+for (let subject in marks) {
+    document.write(subject + ": " + marks[subject] + "<br>");
+}
+
+document.write("<hr>");
+document.write("<strong>Total Marks:</strong> " + total + "<br>");
+document.write("<strong>Average:</strong> " + average.toFixed(2) + "<br>");
+document.write("<strong>Grade:</strong> " + grade);
+</script>
+
+</body>
+</html>

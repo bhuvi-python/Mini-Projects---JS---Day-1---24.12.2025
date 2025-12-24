@@ -1,0 +1,75 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Online Food Ordering System</title>
+</head>
+<body>
+
+<script>
+// Order Object
+let order = {
+    restaurantName: "Spicy Treat",
+    orderNumber: 1025,
+    items: [
+        { name: "Chicken Biryani", price: 250 },
+        { name: "Paneer Butter Masala", price: 180 }
+    ],
+    isDelivered: false
+};
+
+// Calculate total
+function calculateTotal() {
+    let total = 0;
+    for (let item of order.items) {
+        total += item.price;
+    }
+    return total;
+}
+
+// Display Order Summary
+function displayOrderSummary() {
+    document.write("<h2>ORDER SUMMARY</h2>");
+    document.write("<b>Restaurant:</b> " + order.restaurantName + "<br>");
+    document.write("<b>Order No:</b> " + order.orderNumber + "<br><br>");
+
+    document.write("<b>Items Ordered:</b><br>");
+    order.items.forEach((item, index) => {
+        document.write((index + 1) + ". " + item.name + " - ₹" + item.price + "<br>");
+    });
+
+    document.write("<br><b>Total Price:</b> ₹" + calculateTotal() + "<br>");
+    document.write("<b>Delivered:</b> " + (order.isDelivered ? "Yes" : "No") + "<br>");
+    document.write("<hr>");
+}
+
+// Add Item
+function addItem(name, price) {
+    order.items.push({ name, price });
+}
+
+// Remove Item
+function removeItem(name) {
+    order.items = order.items.filter(item => item.name !== name);
+}
+
+// Update delivery status
+function updateDeliveryStatus(status) {
+    order.isDelivered = status;
+}
+
+// Execution
+displayOrderSummary();
+
+addItem("Gulab Jamun", 90);
+displayOrderSummary();
+
+removeItem("Paneer Butter Masala");
+displayOrderSummary();
+
+updateDeliveryStatus(true);
+displayOrderSummary();
+
+</script>
+
+</body>
+</html>

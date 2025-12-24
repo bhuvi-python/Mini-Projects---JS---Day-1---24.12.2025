@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Project 2 - Online Quiz System</title>
+</head>
+<body>
+
+<h2>Online Quiz System</h2>
+
+<script>
+/* ----------------------------------------
+   1. Store Quiz Details (Multiple Questions)
+---------------------------------------- */
+
+let quiz = [
+    {
+        question: "What does HTML stand for?",
+        options: [
+            "Hyper Text Markup Language",
+            "High Text Machine Language",
+            "Hyperlinks Text Mark Language",
+            "Home Tool Markup Language"
+        ],
+        correctAnswer: "Hyper Text Markup Language",
+        userAnswer: "Hyper Text Markup Language"
+    },
+    {
+        question: "Which language is used for styling web pages?",
+        options: ["HTML", "JQuery", "CSS", "XML"],
+        correctAnswer: "CSS",
+        userAnswer: "HTML"
+    },
+    {
+        question: "Which keyword is used to declare a variable in JavaScript?",
+        options: ["var", "int", "string", "float"],
+        correctAnswer: "var",
+        userAnswer: "var"
+    }
+];
+
+/* ----------------------------------------
+   2. Validate User Answer & Display Results
+---------------------------------------- */
+
+let score = 0;
+
+quiz.forEach((q, index) => {
+
+    let isCorrect = q.userAnswer === q.correctAnswer;
+
+    if (isCorrect) {
+        score++;
+    }
+
+    document.write("<h3>Question " + (index + 1) + "</h3>");
+    document.write("Question: " + q.question + "<br>");
+    document.write("Options: <br>");
+
+    q.options.forEach(option => {
+        document.write("- " + option + "<br>");
+    });
+
+    document.write("Your Answer: " + q.userAnswer + "<br>");
+    document.write("Correct Answer: " + q.correctAnswer + "<br>");
+    document.write("Result: " + (isCorrect ? "Correct ✅" : "Wrong ❌") + "<br><hr>");
+});
+
+/* ----------------------------------------
+   3. Display Final Score
+---------------------------------------- */
+
+document.write("<h2>Final Score</h2>");
+document.write("You scored " + score + " out of " + quiz.length);
+
+</script>
+
+</body>
+</html>

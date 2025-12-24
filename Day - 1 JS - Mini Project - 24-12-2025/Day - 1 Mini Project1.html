@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Project 1 - Online Food Ordering System</title>
+</head>
+<body>
+
+<h2>Online Food Ordering System</h2>
+
+<script>
+/* ----------------------------------------
+   1. Store Order Details
+---------------------------------------- */
+
+let order = {
+    restaurantName: "Spicy Treat Restaurant",   // String
+    orderNumber: 10245,                          // Number
+    foodItems: ["Pizza", "Burger", "French Fries"], // Array
+    totalPrice: 650,                             // Number
+    isDelivered: false                           // Boolean
+};
+
+/* ----------------------------------------
+   2. Display Order Summary
+---------------------------------------- */
+
+function displayOrder() {
+    document.write("<h3>Order Summary</h3>");
+    document.write("Restaurant: " + order.restaurantName + "<br>");
+    document.write("Order Number: " + order.orderNumber + "<br>");
+    document.write("Food Items: " + order.foodItems.join(", ") + "<br>");
+    document.write("Total Price: ₹" + order.totalPrice + "<br>");
+    document.write("Delivered: " + (order.isDelivered ? "Yes" : "No") + "<br><hr>");
+}
+
+displayOrder();
+
+/* ----------------------------------------
+   3. Add Food Item
+---------------------------------------- */
+
+function addFoodItem(item, price) {
+    order.foodItems.push(item);
+    order.totalPrice += price;
+}
+
+addFoodItem("Pasta", 180);
+
+/* ----------------------------------------
+   4. Remove Food Item
+---------------------------------------- */
+
+function removeFoodItem(item, price) {
+    let index = order.foodItems.indexOf(item);
+    if (index !== -1) {
+        order.foodItems.splice(index, 1);
+        order.totalPrice -= price;
+    }
+}
+
+removeFoodItem("Burger", 120);
+
+/* ----------------------------------------
+   5. Update Delivery Status
+---------------------------------------- */
+
+function deliverOrder() {
+    order.isDelivered = true;
+}
+
+deliverOrder();
+
+/* ----------------------------------------
+   Final Updated Order
+---------------------------------------- */
+document.write("<h1>After Update the order:</h1>");
+displayOrder();
+
+</script>
+
+</body>
+</html>

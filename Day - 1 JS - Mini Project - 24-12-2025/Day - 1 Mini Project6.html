@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Interest Calculator</title>
+</head>
+<body>
+
+<script>
+// -------------------------------
+// 1. User Input using prompt()
+// -------------------------------
+let principal = Number(prompt("Enter Principal Amount:"));
+let rate = Number(prompt("Enter Rate of Interest (%):"));
+let time = Number(prompt("Enter Time (in years):"));
+
+// -------------------------------
+// 2. Calculate Simple Interest
+// -------------------------------
+let simpleInterest = (principal * rate * time) / 100;
+
+// -------------------------------
+// 3. Calculate Total Amount
+// -------------------------------
+let totalAmount = principal + simpleInterest;
+
+// -------------------------------
+// 4. Display Output using document.write()
+// -------------------------------
+document.write("<h2>Simple Interest Calculator</h2>");
+document.write("<b>Principal Amount:</b> ₹" + principal + "<br>");
+document.write("<b>Rate of Interest:</b> " + rate + "%<br>");
+document.write("<b>Time Period:</b> " + time + " years<br><br>");
+
+document.write("<b>Simple Interest:</b> ₹" + simpleInterest + "<br>");
+document.write("<b>Total Amount Payable:</b> ₹" + totalAmount);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Project 3 - E-Commerce Shopping Cart</title>
+</head>
+<body>
+
+<h2>E-Commerce Shopping Cart</h2>
+
+<script>
+/* ----------------------------------------
+   1. Store Cart Items (Array of Objects)
+---------------------------------------- */
+
+let cart = [
+    { productName: "Mobile Phone", price: 15000, quantity: 1 },
+    { productName: "Headphones", price: 2000, quantity: 2 }
+];
+
+/* ----------------------------------------
+   2. Display Cart Items
+---------------------------------------- */
+
+function displayCart() {
+    document.write("<h3>Cart Items</h3>");
+    let totalAmount = 0;
+
+    cart.forEach((item, index) => {
+        let itemTotal = item.price * item.quantity;
+        totalAmount += itemTotal;
+
+        document.write(
+            (index + 1) + ". " +
+            item.productName + " | Price: ₹" +
+            item.price + " | Qty: " +
+            item.quantity + " | Total: ₹" +
+            itemTotal + "<br>"
+        );
+    });
+
+    document.write("<strong>Total Cart Amount: ₹" + totalAmount + "</strong><hr>");
+}
+
+/* ----------------------------------------
+   3. Add Product to Cart
+---------------------------------------- */
+
+function addProduct(name, price, qty) {
+    cart.push({
+        productName: name,
+        price: price,
+        quantity: qty
+    });
+}
+
+addProduct("Smart Watch", 5000, 1);
+
+/* ----------------------------------------
+   4. Remove Product from Cart
+---------------------------------------- */
+
+function removeProduct(productName) {
+    cart = cart.filter(item => item.productName !== productName);
+}
+
+removeProduct("Headphones");
+
+/* ----------------------------------------
+   5. Display Final Cart
+---------------------------------------- */
+
+displayCart();
+
+</script>
+
+</body>
+</html>
